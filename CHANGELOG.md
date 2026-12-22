@@ -11,6 +11,12 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- WhatsApp Flows send composer: a submitted flow (`nfm_reply`) is read as
+  recipient and amount fields, validated with the guided send's strict rules
+  (`parseSendAmount`, `classifyRecipient`) and handed to the normal send path,
+  which applies limits and issues the `/confirm/[token]` link. The Flow JSON is
+  in `lib/meta/flows/send-composer.flow.json`; `sendSendComposerFlow` opens it
+  when `META_WHATSAPP_SEND_FLOW_ID` is set. Malformed flow responses are dropped.
 - A refused send now says whether the wallet is still activating or not yet
   set up, and what to do about it.
 - `/status` chat command: network, linked Telegram username, truncated
